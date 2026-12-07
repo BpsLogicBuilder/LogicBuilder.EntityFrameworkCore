@@ -15,7 +15,8 @@ using Xunit;
 
 namespace LogicBuilder.EntityFrameworkCore.SqlServer.Tests
 {
-    public class PersistenceTest : IClassFixture<DatabaseFixture>
+    [Collection("DatabaseCollection")]
+    public class PersistenceTest
     {
         static PersistenceTest()
         {
