@@ -20,7 +20,8 @@ using System.Threading.Tasks;
 
 namespace LogicBuilder.EntityFrameworkCore.CosmosDb.Tests
 {
-    public class QueryableExpressionTests : IClassFixture<DatabaseFixture>
+    [Collection("DatabaseCollection")]
+    public class QueryableExpressionTests
     {
         static QueryableExpressionTests()
         {

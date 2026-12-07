@@ -16,7 +16,8 @@ using Xunit;
 
 namespace LogicBuilder.EntityFrameworkCore.CosmosDb.Tests
 {
-    public class PersistenceTest : IClassFixture<DatabaseFixture>
+    [Collection("DatabaseCollection")]
+    public class PersistenceTest
     {
         static PersistenceTest()
         {

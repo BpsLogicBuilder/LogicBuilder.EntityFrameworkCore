@@ -21,7 +21,8 @@ using Xunit;
 
 namespace LogicBuilder.EntityFrameworkCore.PostgreSql.Tests
 {
-    public class QueryableExpressionTests : IClassFixture<DatabaseFixture>
+    [Collection("DatabaseCollection")]
+    public class QueryableExpressionTests
     {
         static QueryableExpressionTests()
         {
