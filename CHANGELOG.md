@@ -1,3 +1,4 @@
+* 2026-12-07 - AB#287: Remove .NET v8.0 and v9.0. Add .NET v11.0
 * 2026-07-02 - AB#173: Referencing latest pacakges to fix sort collection descriptor bug.
 * 2026-06-17 - AB#166: Update release notes.
 * 2026-06-17 - AB#166: Add tests for operator parameter classes.
