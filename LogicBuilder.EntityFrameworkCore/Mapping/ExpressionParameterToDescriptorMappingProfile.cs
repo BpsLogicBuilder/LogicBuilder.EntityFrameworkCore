@@ -47,9 +47,6 @@ namespace LogicBuilder.EntityFrameworkCore.Mapping
             CreateMap<ConvertToNumericTimeOperatorParameters, ConvertToNumericTimeDescriptor>();
             CreateMap<ConvertToStringOperatorParameters, ConvertToStringDescriptor>();
             CreateMap<CountOperatorParameters, CountDescriptor>();
-            CreateMap<CustomMethodOperatorParameters, CustomMethodDescriptor>()
-                .ForMember(dest => dest.DeclaringType, opts => opts.Ignore())
-                .ForCtorParam("declaringType", opts => opts.MapFrom(x => x.DeclaringType.AssemblyQualifiedName));
             CreateMap<DateOperatorParameters, DateDescriptor>();
             CreateMap<DayOperatorParameters, DayDescriptor>();
             CreateMap<DistinctOperatorParameters, DistinctDescriptor>();
@@ -155,7 +152,6 @@ namespace LogicBuilder.EntityFrameworkCore.Mapping
                 .Include<ConvertToNumericTimeOperatorParameters, ConvertToNumericTimeDescriptor>()
                 .Include<ConvertToStringOperatorParameters, ConvertToStringDescriptor>()
                 .Include<CountOperatorParameters, CountDescriptor>()
-                .Include<CustomMethodOperatorParameters, CustomMethodDescriptor>()
                 .Include<DateOperatorParameters, DateDescriptor>()
                 .Include<DayOperatorParameters, DayDescriptor>()
                 .Include<DistinctOperatorParameters, DistinctDescriptor>()

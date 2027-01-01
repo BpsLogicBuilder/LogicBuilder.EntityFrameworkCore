@@ -1,3 +1,4 @@
+* 2027-01-01 - AB#302: Remove CustomMethod expression builder from referenced packages.
 * 2026-12-07 - AB#287: Use DatabaseCollection for DatabaseFixture.
 * 2026-12-07 - AB#287: Remove .NET v8.0 and v9.0. Add .NET v11.0
 * 2026-07-02 - AB#173: Referencing latest pacakges to fix sort collection descriptor bug.

@@ -108,24 +108,6 @@ namespace LogicBuilder.EntityFrameworkCore.Mapping
 					)
 				)
 				.ForAllMembers(opt => opt.Ignore());
-            CreateMap<CustomMethodDescriptor, CustomMethodOperator>()
-                .ForMember(dest => dest.MethodInfo, opts => opts.Ignore())
-                .ForCtorParam
-                (
-                    "methodInfo",
-                    opts => opts.MapFrom
-                    (
-                        x => Type.GetType(x.DeclaringType)!.GetMethod
-                        (
-                            x.MethodName,
-                            BindingFlags.NonPublic //NOSONAR - The method may be public or non-public. See test case CustomMethod_StaticMethoOfDeclaringType
-                                | BindingFlags.Instance
-                                | BindingFlags.Public
-                                | BindingFlags.Static,
-                            x.ParameterTypeNames.Select(tn => Type.GetType(tn)!).ToArray()
-                        )
-                    )
-                );
             CreateMap<DateDescriptor, DateOperator>();
 			CreateMap<DayDescriptor, DayOperator>();
 			CreateMap<DistinctDescriptor, DistinctOperator>();
@@ -452,7 +434,6 @@ namespace LogicBuilder.EntityFrameworkCore.Mapping
 				.Include<ConvertToNumericTimeDescriptor, ConvertToNumericTimeOperator>()
 				.Include<ConvertToStringDescriptor, ConvertToStringOperator>()
 				.Include<CountDescriptor, CountOperator>()
-				.Include<CustomMethodDescriptor, CustomMethodOperator>()
 				.Include<DateDescriptor, DateOperator>()
 				.Include<DayDescriptor, DayOperator>()
 				.Include<DistinctDescriptor, DistinctOperator>()
